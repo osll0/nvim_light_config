@@ -15,6 +15,39 @@ au("TextYankPost", {
 
 -- ========== ctags 자동 갱신 (Git/Makefile 루트에서만) ==========
 -- 로직은 lua/features/ctags.lua에 위치
+-- local fn  = vim.fn
+-- local api = vim.api
+-- 
+-- -- 프로젝트 루트 탐지: .git > Makefile > (fallback) 파일 위치
+-- local function find_project_root(bufnr)
+--   bufnr = bufnr or 0
+--   local root = vim.fs.root(bufnr, { ".git", "Makefile" })
+--   if root then return root end
+--   return vim.fs.dirname(api.nvim_buf_get_name(bufnr))
+-- end
+-- 
+-- -- 같은 루트에서 너무 자주 돌지 않도록 디바운스(초단위)
+-- local last_run = {}
+-- local MIN_INTERVAL = 5 -- 같은 루트에서 최소 5초 간격
+-- 
+-- local function regenerate_tags(root)
+--   if not root or root == "" then return end
+--   -- 동일 루트 최근 실행 시간 체크
+--   local now = os.time()
+--   if last_run[root] and (now - last_run[root] < MIN_INTERVAL) then
+--     return
+--   end
+--   last_run[root] = now
+-- 
+--   -- 비동기로 ctags 실행 (루트에서)
+--   fn.jobstart({ "ctags", "-R", "." }, {
+-- 	cwd = root,
+--     detach = true,
+--     on_stderr = function(_, data) if data and #data > 0 then vim.schedule(function() vim.notify(table.concat(data, "\n"), vim.log.levels.WARN) end) end end,
+--   })
+-- end
+-- 
+-- -- C 헤더/소스 저장 시에만 갱신 (원하면 패턴 확대 가능)
 au("BufWritePost", {
   pattern = { "*.c", "*.h", "*.cpp", "*.hpp" },
   callback = function(args)
