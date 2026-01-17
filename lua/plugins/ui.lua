@@ -42,24 +42,6 @@ return {
     end,
   },
 
---[=[
-  -- 터미널
-  {
-    "akinsho/toggleterm.nvim",
-    version = "*",
-    keys = {
-      { "<leader>tt", "<cmd>ToggleTerm<cr>", desc = "Toggle Terminal" },
-    },
-    opts = {
-      size = 12,
-      open_mapping = [[<c-\>]],
-      shade_terminals = true,
-      direction = "float", -- 'horizontal' | 'vertical' | 'tab' | 'float'
-      float_opts = { border = "rounded" },
-    },
-  },
-	]=]
-
 	-- 8) 터미널
 	{
 		"akinsho/toggleterm.nvim",
