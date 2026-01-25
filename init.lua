@@ -1,3 +1,18 @@
+-- -------------------------------------------------------------------------- --
+--                                                                            --
+--                                                        :::      ::::::::   --
+--   init.lua                                           :+:      :+:    :+:   --
+--                                                    +:+ +:+         +:+     --
+--   By: seokson <seokson@student.42gyeongsan.kr>   +#+  +:+       +#+        --
+--                                                +#+#+#+#+#+   +#+           --
+--   Created: 2026/01/17 22:04:29 by seokson           #+#    #+#             --
+--   Updated: 2026/01/23 22:17:11 by seokson          ###   ########.fr       --
+--                                                                            --
+-- -------------------------------------------------------------------------- --
+
+-- LSP 로그 레벨 최소화
+vim.lsp.set_log_level("ERROR")
+
 -- ~/.config/nvim/init.lua
 -- 0) 리더/기본 옵션 가장 먼저
 vim.g.mapleader = " "
@@ -18,17 +33,11 @@ vim.opt.rtp:prepend(lazypath)
 
 -- 3) 플러그인 로드 (plugins 폴더 전체 import)
 require("lazy").setup({
-  spec = {
-    { import = "plugins" },
-  },
+  spec = { { import = "plugins" } },
   change_detection = { notify = false },
   ui = { border = "rounded" },
 })
 
--- 4) 컬러스킴 (첫 부팅 보호용 pcall)
+-- 4) 테마 로드 (첫 부팅 보호용 pcall)
 pcall(vim.cmd, "colorscheme tokyonight")
 
-vim.o.tagfunc = ""
-
--- 5) window clipboard 연동
-vim.opt.clipboard = "unnamedplus"

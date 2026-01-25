@@ -19,25 +19,54 @@ return {
       dapui.setup()
       require("nvim-dap-virtual-text").setup()
 
-      dap.adapters.lldb = {
-        type = "executable",
-        command = "/usr/bin/lldb-vscode", -- 시스템 환경에 따라 lldb-dap 등으로 변경 필요할 수 있음
-        name = "lldb",
+      -- codelldb adapter (Mason)
+      dap.adapters.codelldb = {
+        type = "server",
+        port = "${port}",
+        executable = {
+          command = vim.fn.stdpath("data")
+            .. "/mason/packages/codelldb/extension/adapter/codelldb",
+          args = { "--port", "${port}" },
+        },
       }
 
       dap.configurations.cpp = {
         {
           name = "Launch",
-          type = "lldb",
+          type = "codelldb",
           request = "launch",
           program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+            return vim.fn.input(
+              "Path to executable: ",
+              vim.fn.getcwd() .. "/",
+              "file"
+            )
           end,
           cwd = "${workspaceFolder}",
           stopOnEntry = false,
           args = {},
         },
       }
+
+      -- dap.adapters.lldb = {
+      --   type = "executable",
+      --   command = "/usr/bin/lldb-vscode", -- 시스템 환경에 따라 lldb-dap 등으로 변경 필요할 수 있음
+      --   name = "lldb",
+      -- }
+
+      -- dap.configurations.cpp = {
+      --   {
+      --     name = "Launch",
+      --     type = "lldb",
+      --     request = "launch",
+      --     program = function()
+      --       return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+      --     end,
+      --     cwd = "${workspaceFolder}",
+      --     stopOnEntry = false,
+      --     args = {},
+      --   },
+      -- }
 
       dap.listeners.after.event_initialized["dapui_config"] = function() dapui.open() end
       dap.listeners.before.event_terminated["dapui_config"] = function() dapui.close() end

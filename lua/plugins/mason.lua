@@ -1,23 +1,37 @@
+-- ~/.config/nvim/lua/plugins/mason.lua
 return {
-  -- 1) Mason 본체: LSP/Formatter 등 외부 바이너리 설치 관리
   {
     "williamboman/mason.nvim",
     build = ":MasonUpdate",
-    config = function()
-      require("mason").setup()
-    end,
-  },
+    dependencies = {
+      "williamboman/mason-lspconfig.nvim",
+    },
+    -- 핵심: 단순 설정은 opts에 넣으면 lazy.nvim이 알아서 setup() 해줍니다.
+    opts = {
+      ui = {
+        border = "rounded",
+        icons = {
+          package_installed = "✓",
+          package_pending = "➜",
+          package_uninstalled = "✗",
+        },
+      },
+    },
+    config = function(_, opts)
+      -- 1. Mason 본체 설정
+      require("mason").setup(opts)
 
-  -- 2) mason-lspconfig: LSP 서버 이름으로 설치를 보장 (설정/시작은 우리가 직접 함)
-  {
-    "williamboman/mason-lspconfig.nvim",
-    dependencies = { "williamboman/mason.nvim" },
-    config = function()
+      -- 2. LSP 서버 설치 보장 설정
       require("mason-lspconfig").setup({
-        ensure_installed = { "clangd", "pyright", "lua_ls" },
+        -- lsp.lua에서 사용하는 서버들과 이름을 일치시킵니다.
+        ensure_installed = { 
+          "clangd", 
+          "pyright", 
+          "lua_ls" 
+        },
+        -- 필요시 자동으로 설치 시도
         automatic_installation = true,
       })
     end,
   },
 }
-

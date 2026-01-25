@@ -2,37 +2,29 @@
 return {
   {
     "p00f/clangd_extensions.nvim",
-    ft = { "c", "cpp"},
-    config = function()
-      require("clangd_extensions").setup({
-        server = {
-          -- clangd는 이미 vim.lsp.start로 직접 띄우므로
-          -- 여기서는 attach/override 하지 않음
-          override = false,
+    ft = { "c", "cpp" },
+    -- config 대신 opts를 사용해 선언적으로 설정합니다.
+    opts = {
+      inlay_hints = {
+        inline = true,
+        only_current_line = false,
+        show_parameter_hints = true,
+        parameter_hints_prefix = "<- ",
+        other_hints_prefix = "=> ",
+      },
+      ast = {
+        role_icons = {
+          type = "",
+          declaration = "",
+          expression = "",
+          statement = "",
+          specifier = "",
+          template_argument = "",
         },
-        extensions = {
-          autoSetHints = true,
-          inlay_hints = {
-            inline = true,
-            only_current_line = false,
-            show_parameter_hints = true,
-            parameter_hints_prefix = "<- ",
-            other_hints_prefix = "=> ",
-          },
-          ast = {
-            role_icons = {
-              type = "T",
-              declaration = "D",
-              expression = "E",
-              statement = "S",
-              specifier = "S",
-              template_argument = "T",
-            },
-            kind_icons = {},
-          },
-        },
-      })
+      },
+    },
+    config = function(_, opts)
+      require("clangd_extensions").setup(opts)
     end,
   },
 }
-
