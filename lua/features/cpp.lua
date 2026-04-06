@@ -152,7 +152,12 @@ function M.generate_implementation()
 
   local pre_args = clean:sub(1, args_start - 1):gsub("%s*$", "")
   local args = clean:sub(args_start)
-  local func_name = pre_args:match("([%w_~]+)$")
+  local func_name
+  if pre_args:match("operator.*$") then
+    func_name = pre_args:match("(operator.*)$")
+  else
+    func_name = pre_args:match("([%w_~]+)$")
+  end
   if not func_name then
     vim.notify("함수 이름을 추출할 수 없습니다.", vim.log.levels.WARN)
     return

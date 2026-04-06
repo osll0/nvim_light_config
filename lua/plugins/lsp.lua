@@ -11,8 +11,8 @@ return {
         caps = cmp_lsp.default_capabilities(caps)
       end
 
-      -- 2. 공통 On_Attach (키맵 연결)
-      local on_attach = function(_, bufnr)
+      -- 2. 공통 On_Attach (키맵 연결 및 기능 활성화)
+      local on_attach = function(client, bufnr)
         local function map(mode, lhs, rhs, desc)
           vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, silent = true, desc = "LSP: " .. desc })
         end
@@ -24,6 +24,11 @@ return {
         map("n", "gl", vim.diagnostic.open_float, "에러 상세 보기")
         map("n", "[d", vim.diagnostic.goto_prev, "이전 에러")
         map("n", "]d", vim.diagnostic.goto_next, "다음 에러")
+
+        -- v0.12.0 네이티브 인레이 힌트 활성화
+        if client.server_capabilities.inlayHintProvider then
+          vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+        end
       end
 
       -- 3. 루트 디렉토리 탐색 헬퍼

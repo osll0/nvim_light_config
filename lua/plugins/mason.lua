@@ -5,8 +5,8 @@ return {
     build = ":MasonUpdate",
     dependencies = {
       "williamboman/mason-lspconfig.nvim",
+      "WhoIsSethDaniel/mason-tool-installer.nvim", -- 추가 도구 자동 설치용
     },
-    -- 핵심: 단순 설정은 opts에 넣으면 lazy.nvim이 알아서 setup() 해줍니다.
     opts = {
       ui = {
         border = "rounded",
@@ -21,16 +21,25 @@ return {
       -- 1. Mason 본체 설정
       require("mason").setup(opts)
 
-      -- 2. LSP 서버 설치 보장 설정
+      -- 2. LSP 서버 설치 보장 (mason-lspconfig)
       require("mason-lspconfig").setup({
-        -- lsp.lua에서 사용하는 서버들과 이름을 일치시킵니다.
         ensure_installed = { 
           "clangd", 
           "pyright", 
           "lua_ls" 
         },
-        -- 필요시 자동으로 설치 시도
         automatic_installation = true,
+      })
+
+      -- 3. 기타 도구(DAP, Formatter 등) 설치 보장
+      require("mason-tool-installer").setup({
+        ensure_installed = {
+          "codelldb",      -- C++ 디버거
+          "clang-format",  -- C++ 포맷터 (Conform 연동)
+          "stylua",        -- Lua 포맷터 (Conform 연동)
+        },
+        auto_update = true,
+        run_on_start = true,
       })
     end,
   },
