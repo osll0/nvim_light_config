@@ -34,6 +34,7 @@ return {
       end,
     },
     config = function(_, opts)
+      -- vim.o.background = "dark"
       require("tokyonight").setup(opts)
       -- 실제로 테마를 적용하는 핵심 라인
       vim.cmd([[colorscheme tokyonight]])

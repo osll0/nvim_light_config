@@ -38,8 +38,8 @@ return {
       local servers = {
         clangd = {
           pattern = { "c", "cpp", "objc", "objcpp" },
-          cmd = { "clangd", "--background-index", "--clang-tidy" },
-          markers = { "compile_commands.json", "compile_flags.txt", ".git" },
+          cmd = { "clangd", "--background-index", "--clang-tidy", "--query-driver=/usr/bin/c++" },
+          markers = { "compile_commands.json", "compile_flags.txt", ".git", "Makefile" },
         },
         pyright = {
           pattern = { "python" },
@@ -63,7 +63,14 @@ return {
           pattern = config.pattern,
           callback = function(args)
             if #vim.lsp.get_clients({ bufnr = args.buf, name = name }) > 0 then return end
-            
+            local root = get_root_dir(args.buf, config.markers)
+
+            local init_options = nil
+            if name == "clangd" then
+              init_options = {
+                fallbackFlags = { "-std=c++98", "-I" .. root .. "/include" }
+              }
+            end
             vim.lsp.start({
               name = name,
               cmd = config.cmd,
@@ -71,6 +78,7 @@ return {
               capabilities = caps,
               on_attach = on_attach,
               settings = config.settings,
+              init_options = init_options,
             })
           end,
         })

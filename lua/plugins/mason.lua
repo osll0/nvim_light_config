@@ -26,7 +26,7 @@ return {
         -- lsp.lua에서 사용하는 서버들과 이름을 일치시킵니다.
         ensure_installed = { 
           "clangd", 
-          "pyright", 
+          -- "pyright", 
           "lua_ls" 
         },
         -- 필요시 자동으로 설치 시도
