@@ -25,7 +25,7 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = { 
           "clangd", 
-          "pyright", 
+          -- "pyright", 
           "lua_ls" 
         },
         automatic_installation = true,

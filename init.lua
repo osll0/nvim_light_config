@@ -6,12 +6,11 @@
 --   By: seokson <seokson@student.42gyeongsan.kr>   +#+  +:+       +#+        --
 --                                                +#+#+#+#+#+   +#+           --
 --   Created: 2026/01/17 22:04:29 by seokson           #+#    #+#             --
---   Updated: 2026/01/23 22:17:11 by seokson          ###   ########.fr       --
+--   Updated: 2026/04/15 17:32:24 by seokson          ###   ########.fr       --
 --                                                                            --
 -- -------------------------------------------------------------------------- --
 
--- ~/.config/nvim/init.lua
--- 0) 리더/기본 옵션 가장 먼저
+-- ~/.config/nvim/init.lua 0) 리더/기본 옵션 가장 먼저
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
@@ -38,3 +37,18 @@ require("lazy").setup({
 -- 4) 테마 로드 (첫 부팅 보호용 pcall)
 pcall(vim.cmd, "colorscheme tokyonight")
 
+
+-- 5) lsp.log 자동 정리
+local log_path = vim.fn.stdpath("state") .. "/lsp.log"
+local max_size = 10 * 1024 * 1024
+
+local f = io.open(log_path, "r")
+if f then
+  local size = f:seek("end")
+  f:close()
+  if size > max_size then
+    os.execute("tail -c 1M " .. log_path .. " > " .. log_path .. ".tmp && mv " .. log_path .. ".tmp " .. log_path)
+  end
+end
+
+vim.lsp.set_log_level("error")

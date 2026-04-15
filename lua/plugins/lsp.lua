@@ -46,12 +46,12 @@ return {
           cmd = { "clangd", "--background-index", "--clang-tidy" },
           markers = { "compile_commands.json", "compile_flags.txt", ".git" },
         },
-        pyright = {
-          pattern = { "python" },
-          cmd = { "pyright-langserver", "--stdio" },
-          markers = { "pyproject.toml", "requirements.txt", ".git" },
-          settings = { python = { analysis = { typeCheckingMode = "basic" } } },
-        },
+        -- pyright = {
+        --   pattern = { "python" },
+        --   cmd = { "pyright-langserver", "--stdio" },
+        --   markers = { "pyproject.toml", "requirements.txt", ".git" },
+        --   settings = { python = { analysis = { typeCheckingMode = "basic" } } },
+        -- },
         lua_ls = {
           pattern = { "lua" },
           cmd = { "lua-language-server" },
