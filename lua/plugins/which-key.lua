@@ -101,6 +101,11 @@ return {
       { "<F10>", desc = "다음 줄 실행 (Step Over)" },
       { "<F11>", desc = "함수 내부로 (Step Into)" },
       { "<F12>", desc = "함수 밖으로 (Step Out)" },
+
+      -- 13. Markdown 그룹
+      { "<leader>m", group = "Markdown", icon = "󰍔 " },
+      -- render-markdown.nvim
+      { "<leader>mr", desc = "Markdown 렌더 토글" },
     },
   },
 }
